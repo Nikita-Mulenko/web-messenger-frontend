@@ -1,0 +1,597 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box !important;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.admin-panel {
+    width: 100dvw;
+    height: 100dvh;
+    background: lightblue;
+    display: flex;
+}
+
+.enter-message {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: calc(1.25dvh + 1.25dvw);
+    color: white;
+}
+
+.success-message {
+    width: 100dvw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 7dvh;
+    transition: transform 0.3s ease;
+    z-index: 1;
+    transform: translateY(-7dvh);
+    font-weight: bold;
+    background: gold;
+}
+
+.success-message.success-message-visible {
+    transform: translateY(0);
+}
+
+.menu-btn.active {
+    background: rgb(144, 180, 192);
+
+}
+
+/* меню слева */
+.menu {
+    width: 25dvw;
+    height: 100dvh;
+    font-size: calc(0.75dvh + 0.75dvw);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    ;
+    overflow: hidden;
+    position: fixed;
+    background-color: transparent;
+}
+
+.menu.menu-hidden {
+    transform: translateX(-20dvw);
+    background-color: transparent;
+}
+
+.menu-header {
+    width: 25dvw;
+    height: 10dvh;
+    display: flex;
+    position: sticky;
+}
+
+.menu-header-name {
+    background: white;
+    padding: calc(1dvh + 1dvw);
+    font-weight: bold;
+    width: 20dvw;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-exit-btn {
+    height: 100%;
+    aspect-ratio: 1/1;
+    border-radius: calc(0.5dvh + 0.5dvw);
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.admin-exit-btn:hover {
+    color: white;
+    background: rgb(144, 180, 192);
+    cursor: pointer;
+
+}
+
+.menu-hide-btn {
+    background: white;
+    width: 5dvw;
+    padding: calc(1dvh + 1dvw);
+    border-top-right-radius: calc(1dvh + 1dvw);
+    border-bottom-right-radius: calc(1dvh + 1dvw);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-hide-btn:hover {
+    cursor: pointer;
+    background: whitesmoke;
+}
+
+.menu-buttons {
+    background: white;
+    width: 20dvw;
+    height: 90dvh;
+    padding-top: 2dvh;
+    overflow-y: auto;
+}
+
+.menu-btn {
+    width: 100%;
+    height: 8dvh;
+    padding: calc(0.5dvh + 0.5dvw);
+    font-size: calc(0.7dvh + 0.7dvw);
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid lightblue;
+    white-space: nowrap;
+}
+
+.menu-btn:hover {
+    cursor: pointer;
+    background: rgb(144, 180, 192);
+    color: white
+}
+
+.bots-btn {
+    justify-content: center;
+    color: white;
+    background: linear-gradient(to right, dimgray, dimgray, crimson, crimson);
+}
+
+.bots-btn:hover {
+    background: linear-gradient(to right, #3e3e3e, #3e3e3e, #a70f2e, #a70f2e);
+}
+
+
+
+/* главное окно справа */
+.main-window {
+    width: calc(100dvw - 25dvw);
+    margin-left: 25dvw;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: width 0.3s ease, margin-left 0.3s ease;
+}
+
+.main-window.main-window-big {
+    margin-left: 5dvw;
+    width: calc(100dvw - 5dvw);
+}
+
+
+
+/* ПЕРВАЯ ВКЛАДКА */
+.declare-container {
+    padding: calc(1dvh + 1dvw);
+    overflow-y: auto;
+    width: 100%;
+    height: 100%;
+}
+
+.block-data {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: calc(1dvh + 1dvw);
+    background: whitesmoke;
+    margin-bottom: 2dvw;
+    border: 1px solid grey;
+    border-radius: calc(1dvh + 1dvw);
+    overflow: visible;
+}
+
+.name {
+    font-weight: bold;
+    height: 100%;
+    font-size: calc(1dvh + 1dvw);
+}
+
+.manage-options {
+    display: flex;
+    gap: 1dvw;
+    overflow: visible;
+}
+
+.operator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2dvh;
+    overflow: visible;
+}
+
+.input-list {
+    overflow: visible;
+
+}
+
+.wrapper {
+    position: relative;
+    display: flex;
+    width: 15dvw;
+    overflow: visible;
+}
+
+.data-input {
+    width: 100%;
+    padding: calc(0.5dvh + 0.5dvw);
+    border: 1px solid lightgrey;
+    border-radius: calc(0.5dvh + 0.5dvw);
+    cursor: pointer;
+    color: black;
+    font-size: calc(0.75dvh + 0.75dvw);
+    margin-bottom: 1.5dvh;
+}
+
+.data-textarea {
+    width: 100%;
+    height: 12.75dvh;
+    padding: calc(0.5dvh + 0.5dvw);
+    border: 1px solid lightgrey;
+    border-radius: calc(0.5dvh + 0.5dvw);
+    font-size: calc(0.75dvh + 0.75dvw);
+}
+
+.data-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    box-shadow: 0 8px 16px #00000033;
+    z-index: 1;
+    border-radius: calc(0.5dvh + 0.5dvw);
+    overflow-y: auto;
+    max-height: 25dvh;
+}
+
+.data-menu.active {
+    display: block;
+}
+
+
+.data-option {
+    padding: calc(0.5dvh + 0.5dvw);
+    font-size: calc(0.75dvh + 0.75dvw);
+    cursor: pointer;
+}
+
+.data-option:hover {
+    background: whitesmoke;
+}
+
+.add-input {
+    padding: calc(0.4dvh + 0.4dvw);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: calc(0.5dvh + 0.5dvw);
+    background: lightgrey;
+    font-size: calc(0.75dvh + 0.75dvw);
+}
+
+.add-input:hover {
+    cursor: pointer;
+    background: #a1a1a1;
+}
+
+.confirm-cansel-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5dvh;
+}
+
+.cc-btn {
+    border-radius: calc(0.5dvh + 0.5dvw);
+    font-size: calc(0.75dvh + 0.75dvw);
+    padding: calc(0.7dvh + 0.7dvw);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+#confirm-btn {
+    background: mintcream;
+    border: 1px solid green;
+    color: green;
+}
+
+#confirm-btn:hover {
+    background: #bee8d4;
+}
+
+#cancel-btn {
+    background: mistyrose;
+    border: 1px solid brown;
+    color: brown
+}
+
+#cancel-btn:hover {
+    background: #eabfbb;
+}
+
+
+
+/* ВТОРАЯ ВКЛАДКА */
+.block-data.secondTabData {
+    display: flex;
+    flex-direction: column;
+    /* overflow: visible; */
+}
+
+.tab-header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    font-size: calc(1dvh + 1dvw);
+    font-weight: bold;
+    margin-bottom: 3dvh;
+}
+
+.add-manager-container,
+.delete-manager-container {
+    gap: 2dvw;
+    display: flex;
+    justify-content: space-between;
+    overflow: visible;
+}
+
+.secondTabData .input-container {
+    display: flex;
+    flex-direction: column;
+    width: 15dvw;
+}
+
+.secondTabData .input-hint {
+    color: grey;
+    display: flex;
+    justify-content: center;
+    font-size: calc(0.6dvh + 0.6dvw);
+}
+
+
+
+
+/* ТРЕТЬЯ ВКЛАДКА */
+#thirdTabData {
+    display: flex;
+    flex-direction: column;
+}
+
+.add-template-container,
+.delete-template-container {
+    gap: 2dvw;
+    display: flex;
+    justify-content: space-between;
+    overflow: visible;
+}
+
+#thirdTabData .input-container {
+    display: flex;
+    flex-direction: column;
+    width: 50dvw;
+}
+
+#thirdTabData .wrapper {
+    width: 50dvw;
+}
+
+
+
+
+
+
+
+/* ВКЛАДКА БОТОВ */
+#botsTabData {
+    display: flex;
+    flex-direction: column;
+}
+
+.add-token-container,
+.delete-token-container {
+    gap: 2dvw;
+    display: flex;
+    justify-content: space-between;
+    overflow: visible;
+}
+
+#botsTabData .input-container {
+    display: flex;
+    flex-direction: column;
+    width: 40dvw;
+}
+
+#botsTabData .input-hint {
+    color: grey;
+    display: flex;
+    justify-content: center;
+    font-size: calc(0.75dvh + 0.75dvw);
+}
+
+
+
+/* Телефонная версия */
+@media (orientation: portrait) {
+    .success-message {
+        font-size: calc(1.25dvh + 1.25dvw);
+    }
+
+
+
+
+    .menu {
+        width: 100dvw;
+        position: fixed;
+        z-index: 1;
+        font-size: calc(1dvh + 1dvw);
+        background-color: #00000080;
+    }
+
+    .menu.menu-hidden {
+        transform: translateX(-85dvw);
+        background-color: transparent;
+    }
+
+    .menu-header {
+        width: 100dvw;
+    }
+
+    .menu-header-name {
+        width: 85dvw;
+    }
+
+    .menu-hide-btn {
+        width: 15dvw;
+    }
+
+    .menu-hide-btn:hover {
+        background: white;
+    }
+
+    .menu-buttons {
+        width: 85dvw;
+    }
+
+    .menu-btn {
+        font-size: calc(1dvh + 1dvw);
+    }
+
+    .menu-btn:hover {
+        background: rgb(144, 180, 192);
+        color: white
+    }
+
+
+
+
+    .main-window {
+        width: 100dvw;
+        margin-left: 0;
+    }
+
+    .main-window.main-window-big {
+        margin-left: 0;
+        width: 100dvw;
+    }
+
+    .declare-container {
+        padding-top: calc(10dvh + 3dvw);
+    }
+
+    .name {
+        font-size: calc(0.75dvh + 1dvw);
+    }
+
+    .manage-options {
+        gap: 2dvw;
+    }
+
+    .operator {
+        gap: 1.5dvh;
+    }
+
+    .wrapper {
+        width: 40dvw;
+    }
+
+    .data-input {
+        width: 100%;
+        padding: calc(0.75dvh + 0.75dvw);
+        font-size: calc(1dvh + 1dvw);
+        margin-bottom: 1dvh;
+    }
+
+    .data-option {
+        padding: calc(0.75dvh + 0.75dvw);
+        font-size: calc(1dvh + 1dvw);
+    }
+
+    .add-input {
+        padding: calc(0.75dvh + 0.75dvw);
+        font-size: calc(1dvh + 1dvw);
+    }
+
+    .add-input:hover {
+        background: lightgrey;
+    }
+
+    .confirm-cansel-buttons {
+        gap: 1.5dvh;
+    }
+
+    .cc-btn {
+        font-size: calc(1dvh + 1dvw);
+        padding: calc(1dvh + 1dvw);
+    }
+
+
+
+
+    .tab-header {
+        font-size: calc(1.5dvh + 1.5dvw);
+    }
+
+    .add-manager-container,
+    .delete-manager-container {
+        justify-content: flex-start;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .secondTabData .input-container {
+        display: flex;
+        flex-direction: column;
+        width: 85dvw;
+    }
+
+    .secondTabData .input-hint {
+        font-size: calc(1dvh + 1dvw);
+        margin-bottom: 2dvh;
+    }
+
+
+
+    .thirdTabData .input-container {
+        width: 75dvw;
+    }
+
+    .thirdTabData .data-textarea {
+        font-size: calc(1dvh + 1dvw);
+    }
+
+    .thirdTabData .wrapper {
+        width: 75dvw;
+    }
+
+
+
+
+    #botsTabData .input-container {
+        display: flex;
+        flex-direction: column;
+        width: 75dvw;
+    }
+
+    #botsTabData .input-hint {
+        color: grey;
+        display: flex;
+        justify-content: center;
+        font-size: calc(0.75dvh + 0.75dvw);
+    }
+}

@@ -1,0 +1,101 @@
+.login-page {
+    background: white;
+    width: 25dvw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: calc(0.5dvw + 0.5dvw);
+    font-size: calc(1dvw + 1dvw);
+    padding: calc(0.5dvw + 0.5dvw);
+}
+
+.login-page-header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    height: 10dvh;
+}
+
+.login-page form {
+    width: 100%;
+    height: max-content;
+}
+
+.login-page-input-container {
+    width: 100%;
+    height: 10dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-page-input {
+    font-size: calc(0.625dvw + 0.625dvw);
+    width: 100%;
+    height: 7.5dvh;
+    outline: none;
+    border: 1px solid #626e84;
+    color: black;
+    border-radius: calc(0.5dvw + 0.5dvw);
+    padding: calc(0.25dvw + 0.25dvw);
+}
+
+.login-page-input:hover {
+    background: whitesmoke;
+}
+
+.login-page-input::placeholder {
+    color: #626e84;
+}
+
+.login-page-button {
+    padding: calc(0.25dvw + 0.25dvw);
+    font-size: calc(0.625dvw + 0.625dvw);
+    width: 100%;
+    height: 7.5dvh;
+    background: #022c2b;
+    border: 0;
+    border-radius: calc(0.5dvw + 0.5dvw);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-page-button:hover {
+    background: #068352;
+    color: #022c2b;
+}
+
+
+
+@media(orientation: portrait) {
+    .login-page {
+        width: 80dvw;
+        font-size: calc(3dvw + 3dvw);
+        border-radius: calc(2dvw + 2dvw);
+        padding: calc(1.5dvw + 1.5dvw);
+    }
+
+    .login-page-header {
+        height: 7.5dvh;
+    }
+
+    .login-page-input {
+        font-size: calc(2dvw + 2dvw);
+        border-radius: calc(1.5dvw + 1.5dvw);
+        padding: calc(1dvw + 1dvw);
+    }
+
+    .login-page-button {
+        padding: calc(1dvw + 1dvw);
+        font-size: calc(2dvw + 2dvw);
+        border-radius: calc(1.5dvw + 1.5dvw);
+    }
+}
